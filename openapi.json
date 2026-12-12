@@ -1,0 +1,35 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ENDIBAT Record Matcher API",
+    "version": "1.0.0",
+    "description": "Deterministic record matching, entity resolution, and data deduplication REST API built in Python by ENDIBAT CO. FOR R&D."
+  },
+  "servers": [
+    {
+      "url": "https://endibat-record-matcher-api.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "responses": {
+          "200": {
+            "description": "Service health status"
+          }
+        }
+      }
+    },
+    "/v1/match-records": {
+      "post": {
+        "summary": "Match Records",
+        "responses": {
+          "200": {
+            "description": "Deterministic record matching result"
+          }
+        }
+      }
+    }
+  }
+}

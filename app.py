@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 import re
 from typing import Any, Dict, List, Optional
@@ -138,9 +140,20 @@ def match_records(
             "candidates": top_candidates,
         })
 
+    canonical_payload = json.dumps(
+        {
+            "engine_version": "deterministic-matcher-1.0.0",
+            "results": results,
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    audit_sha256 = hashlib.sha256(canonical_payload).hexdigest()
+
     return {
         "status": "ok",
         "engine_version": "deterministic-matcher-1.0.0",
+        "audit_sha256": audit_sha256,
         "summary": {
             "total_source": len(payload.source_records),
             "matched": matched_count,

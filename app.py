@@ -357,5 +357,10 @@ def audit_lunar_isru(
             "total_cycles": len(verdicts),
             "counts": counts,
         },
-        "results": verdicts,
-    }
+                "results": verdicts,
+            "governance_axes": ["regolith_abrasion", "v12_thermal_scaling", "thermal_rejection", "seu_channel_integrity", "i_valid_clamp_gate"],
+            "fault_injection_controls": {"fail_closed_self_audit": "QUARANTINE_FAIL_CLOSED_ON_ANOMALY", "heavy_tail_seu_bursts": "STUDENT_T_AND_IMPULSIVE_SPIKES", "cross_channel_contradiction": "REJECT_CONFLICTING_UNIT_STATES", "retry_exhaustion": {"max_retries": 2, "on_exhaustion": "PERMANENT_QUARANTINE"}, "hash_chain_tamper_sensitivity": "SHA256_BREAK_ON_SINGLE_BYTE_MUTATION"},
+            "metadata_non_authoritative": {"source_discussion": "Hernan Carcamo", "reactor": "COLD-ATOM LUNAR REACTOR - RCL-1500 HC-CRYO V12", "patent": "10671P1", "v12_reference_bounds": {"modular_reactors": 652, "active_modules": 4564, "technical_domains": 15, "projected_channels": 50856, "power_reference_kw": 462.4}},
+        }
+
+   
